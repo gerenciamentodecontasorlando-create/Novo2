@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloco de Notas Personalizado</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            padding: 2rem 1rem;
+        }
+
+        .notepad-wrapper {
+            background: #ffffff;
+            width: 21cm;
+            min-height: 29.7cm;
+            padding: 1.5cm;
+            position: relative;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+        }
+
+        /* Frase de entrada no canto superior direito */
+        .header-greeting {
+            position: absolute;
+            top: 1cm;
+            right: 1.5cm;
+            font-size: 0.95rem;
+            color: #333;
+            padding: 0.3rem 0.5rem;
+            border-bottom: 1px dotted #999;
+            cursor: text;
+            text-align: right;
+            max-width: 15cm;
+        }
+
+        /* Área de foto/documento */
+        .media-area {
+            position: absolute;
+            top: 5cm;
+            left: 1.5cm;
+            width: 5.5cm;
+            height: 7.5cm;
+            border: 2px dashed #cccccc;
+            border-radius: 6px;
+            background-color: #fafafa;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .media-area:hover {
+            border-color: #666;
+        }
+
+        .media-placeholder {
+            text-align: center;
+            color: #777;
+        }
+
+        .media-placeholder i {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .media-preview {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: none;
+        }
+
+        #media-input {
+            display: none;
+        }
+
+        /* Botões de formatação lateral direito */
+        .format-buttons {
+            position: absolute;
+            top: 5cm;
+            right: 1.5cm;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .format-btn {
+            width: 3.2rem;
+            height: 3.2rem;
+            border: none;
+            border-radius: 50%;
+            background-color: #e8e8e8;
+            color: #333;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            transition: all 0.2s ease;
+        }
+
+        .format-btn:hover {
+            background-color: #d4d4d4;
+            transform: scale(1.05);
+        }
+
+        /* Área central de texto */
+        .text-container {
+            margin-left: 7.5cm;
+            margin-top: 3.5cm;
+            width: calc(100% - 9cm);
+        }
+
+        .title-field {
+            width: 100%;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #222;
+            border: none;
+            outline: none;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e0e0e0;
+            margin-bottom: 1.2rem;
+            background: transparent;
+        }
+
+        .title-field::placeholder {
+            color: #bbbbbb;
+        }
+
+        .content-field {
+            width: 100%;
+            min-height: 20cm;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #222;
+            border: none;
+            outline: none;
+            resize: none;
+            background: transparent;
+        }
+
+        .content-field::placeholder {
+            color: #bbbbbb;
+        }
+
+        /* Estilos para impressão */
+        @media print {
+            body {
+                background: none;
+                padding: 0;
+            }
+
+            .notepad-wrapper {
+                box-shadow: none;
+                width: 100%;
+                height: 100%;
+                padding: 0;
+                position: static;
+            }
+
+            .format-buttons, .media-placeholder {
+                display: none;
+            }
+
+            .header-greeting {
+                position: static;
+                display: block;
+                text-align: right;
+                margin-bottom: 1.5rem;
+                border: none;
+            }
+
+            .media-area {
+                position: static;
+                display: inline-block;
+                margin-right: 1.5rem;
+                vertical-align: top;
+            }
+
+            .media-preview {
+                display: block;
+            }
+
+            .text-container {
+                display: inline-block;
+                margin: 0;
+                width: calc(100% - 7cm);
+                vertical-align: top;
+            }
+
+            .title-field, .content-field {
+                border: none;
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="notepad-wrapper">
+        <!-- Frase editável -->
+        <div class="header-greeting" contenteditable="true">Bom dia Orlando, Jesus te ama.</div>
+
+        <!-- Área de foto/documento -->
+        <label class="media-area" for="media-input">
+            <div class="media-placeholder">
+                <i class="fas fa-paperclip"></i>
+                <p>Adicionar arquivo</p>
+            </div>
+            <img src="" alt="Pré-visualização" class="media-preview" id="media-preview">
+            <embed src="" type="application/pdf" class="media-preview" id="pdf-preview">
+        </label>
+        <input type="file" id="media-input" accept="image/*,.pdf">
+
+        <!-- Botões de formatação -->
+        <div class="format-buttons">
+            <button class="format-btn" title="Negrito" onclick="applyFormat('bold')">
+                <i class="fas fa-bold"></i>
+            </button>
+            <button class="format-btn" title="Itálico" onclick="applyFormat('italic')">
+                <i class="fas fa-italic"></i>
+            </button>
+            <button class="format-btn" title="Sublinhado" onclick="applyFormat('underline')">
+                <i class="fas fa-underline"></i>
+            </button>
+            <button class="format-btn" title="Alinhar à Esquerda" onclick="applyFormat('justifyLeft')">
+                <i class="fas fa-align-left"></i>
+            </button>
+            <button class="format-btn" title="Imprimir" onclick="window.print()">
+                <i class="fas fa-print"></i>
+            </button>
+        </div>
+
+        <!-- Área de texto -->
+        <div class="text-container">
+            <input type="text" class="title-field" placeholder="Digite o título aqui...">
+            <div class="content-field" contenteditable="true" placeholder="Escreva seu texto aqui..."></div>
+        </div>
+    </div>
+
+    <script>
+        // Upload e pré-visualização de arquivos
+        const mediaInput = document.getElementById('media-input');
+        const imgPreview = document.getElementById('media-preview');
+        const pdfPreview = document.getElementById('pdf-preview');
+
+        mediaInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const fileURL = URL.createObjectURL(file);
+            
+            if (file.type.startsWith('image/')) {
+                imgPreview.src = fileURL;
+                imgPreview.style.display = 'block';
+                pdfPreview.style.display = 'none';
+            } else if (file.type === 'application/pdf') {
+                pdfPreview.src = fileURL;
+                pdfPreview.style.display = 'block';
+                imgPreview.style.display = 'none';
+            }
+        });
+
+        // Função de formatação de texto
+        function applyFormat(command) {
+            const contentField = document.querySelector('.content-field');
+            contentField.focus();
+            document.execCommand(command, false, null);
+        }
+
+        // Ajuste do placeholder da área de conteúdo
+        const contentField = document.querySelector('.content-field');
+        contentField.addEventListener('input', () => {
+            contentField.classList.toggle('has-content', contentField.textContent.trim() !== '');
+        });
+    </script>
+</body>
+</html>
