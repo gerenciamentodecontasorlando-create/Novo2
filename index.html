@@ -10,69 +10,64 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Arial', sans-serif;
+            font-family: 'Segoe UI', 'Arial', sans-serif;
         }
 
         body {
-            background-color: #f0f0f0;
+            background-color: #f8f8f8;
             display: flex;
             justify-content: center;
-            padding: 2rem 1rem;
+            padding: 1rem;
         }
 
-        .notepad-wrapper {
-            background: #ffffff;
+        .notepad {
+            background: #fff;
             width: 21cm;
             min-height: 29.7cm;
-            padding: 1.5cm;
+            padding: 2cm;
             position: relative;
-            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            box-shadow: 0 1px 5px rgba(0,0,0,0.1);
         }
 
-        /* Frase de entrada no canto superior direito */
-        .header-greeting {
+        /* Frase de entrada */
+        .greeting {
             position: absolute;
             top: 1cm;
-            right: 1.5cm;
-            font-size: 0.95rem;
-            color: #333;
-            padding: 0.3rem 0.5rem;
-            border-bottom: 1px dotted #999;
+            right: 2cm;
+            font-size: 0.9rem;
+            color: #444;
             cursor: text;
+            padding: 0.2rem;
             text-align: right;
-            max-width: 15cm;
         }
 
-        /* Área de foto/documento */
-        .media-area {
+        /* Área de mídia - pequena e no canto superior esquerdo */
+        .media-box {
             position: absolute;
-            top: 5cm;
-            left: 1.5cm;
-            width: 5.5cm;
-            height: 7.5cm;
-            border: 2px dashed #cccccc;
-            border-radius: 6px;
-            background-color: #fafafa;
+            top: 1cm;
+            left: 2cm;
+            width: 3.5cm;
+            height: 4.5cm;
+            border: 1px dashed #ccc;
+            border-radius: 4px;
             cursor: pointer;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            overflow: hidden;
+            background: #fafafa;
         }
 
-        .media-area:hover {
-            border-color: #666;
+        .media-box i {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 0.3rem;
         }
 
-        .media-placeholder {
-            text-align: center;
+        .media-box span {
+            font-size: 0.7rem;
             color: #777;
-        }
-
-        .media-placeholder i {
-            font-size: 2.5rem;
-            margin-bottom: 0.5rem;
+            text-align: center;
         }
 
         .media-preview {
@@ -86,84 +81,82 @@
             display: none;
         }
 
-        /* Botões de formatação lateral direito */
-        .format-buttons {
+        /* Botões de formatação - compactos no topo direito */
+        .format-tools {
             position: absolute;
-            top: 5cm;
-            right: 1.5cm;
+            top: 3.5cm;
+            right: 2cm;
             display: flex;
-            flex-direction: column;
-            gap: 0.8rem;
+            gap: 0.5rem;
+            background: #f5f5f5;
+            padding: 0.5rem;
+            border-radius: 6px;
         }
 
         .format-btn {
-            width: 3.2rem;
-            height: 3.2rem;
+            width: 2.2rem;
+            height: 2.2rem;
             border: none;
-            border-radius: 50%;
-            background-color: #e8e8e8;
+            border-radius: 4px;
+            background: #fff;
             color: #333;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.3rem;
-            transition: all 0.2s ease;
+            font-size: 1rem;
         }
 
         .format-btn:hover {
-            background-color: #d4d4d4;
-            transform: scale(1.05);
+            background: #eaeaea;
         }
 
-        /* Área central de texto */
-        .text-container {
-            margin-left: 7.5cm;
-            margin-top: 3.5cm;
-            width: calc(100% - 9cm);
-        }
-
-        .title-field {
+        /* Área de texto - PRINCIPAL E AMPLA */
+        .text-area {
             width: 100%;
-            font-size: 2rem;
-            font-weight: 700;
+            margin-top: 1.5cm;
+        }
+
+        .title {
+            width: 100%;
+            font-size: 2.2rem;
+            font-weight: 600;
             color: #222;
             border: none;
             outline: none;
-            padding-bottom: 0.5rem;
-            border-bottom: 2px solid #e0e0e0;
-            margin-bottom: 1.2rem;
-            background: transparent;
+            padding: 0.5rem 0;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #eee;
         }
 
-        .title-field::placeholder {
-            color: #bbbbbb;
+        .title::placeholder {
+            color: #ccc;
         }
 
-        .content-field {
+        .content {
             width: 100%;
-            min-height: 20cm;
-            font-size: 1.1rem;
-            line-height: 1.8;
+            min-height: 23cm;
+            font-size: 1.15rem;
+            line-height: 1.7;
             color: #222;
             border: none;
             outline: none;
             resize: none;
-            background: transparent;
+            padding: 0.5rem 0;
         }
 
-        .content-field::placeholder {
-            color: #bbbbbb;
+        .content::placeholder {
+            color: #ccc;
         }
 
-        /* Estilos para impressão */
+        /* Estilo de impressão */
         @media print {
             body {
                 background: none;
                 padding: 0;
             }
 
-            .notepad-wrapper {
+            .notepad {
                 box-shadow: none;
                 width: 100%;
                 height: 100%;
@@ -171,22 +164,21 @@
                 position: static;
             }
 
-            .format-buttons, .media-placeholder {
+            .format-tools, .media-box span {
                 display: none;
             }
 
-            .header-greeting {
+            .greeting {
                 position: static;
                 display: block;
                 text-align: right;
-                margin-bottom: 1.5rem;
-                border: none;
+                margin-bottom: 0.5rem;
             }
 
-            .media-area {
+            .media-box {
                 position: static;
                 display: inline-block;
-                margin-right: 1.5rem;
+                margin-right: 1rem;
                 vertical-align: top;
             }
 
@@ -194,97 +186,76 @@
                 display: block;
             }
 
-            .text-container {
+            .text-area {
                 display: inline-block;
                 margin: 0;
-                width: calc(100% - 7cm);
+                width: calc(100% - 4.5cm);
                 vertical-align: top;
             }
 
-            .title-field, .content-field {
+            .title, .content {
                 border: none;
-                padding: 0;
             }
         }
     </style>
 </head>
 <body>
-    <div class="notepad-wrapper">
+    <div class="notepad">
         <!-- Frase editável -->
-        <div class="header-greeting" contenteditable="true">Bom dia Orlando, Jesus te ama.</div>
+        <div class="greeting" contenteditable="true">Bom dia Orlando, Jesus te ama.</div>
 
-        <!-- Área de foto/documento -->
-        <label class="media-area" for="media-input">
-            <div class="media-placeholder">
-                <i class="fas fa-paperclip"></i>
-                <p>Adicionar arquivo</p>
-            </div>
-            <img src="" alt="Pré-visualização" class="media-preview" id="media-preview">
+        <!-- Área de mídia pequena -->
+        <label class="media-box" for="media-input">
+            <i class="fas fa-image"></i>
+            <span>Foto/Doc</span>
+            <img src="" alt="Pré-visualização" class="media-preview" id="img-preview">
             <embed src="" type="application/pdf" class="media-preview" id="pdf-preview">
         </label>
         <input type="file" id="media-input" accept="image/*,.pdf">
 
-        <!-- Botões de formatação -->
-        <div class="format-buttons">
-            <button class="format-btn" title="Negrito" onclick="applyFormat('bold')">
-                <i class="fas fa-bold"></i>
-            </button>
-            <button class="format-btn" title="Itálico" onclick="applyFormat('italic')">
-                <i class="fas fa-italic"></i>
-            </button>
-            <button class="format-btn" title="Sublinhado" onclick="applyFormat('underline')">
-                <i class="fas fa-underline"></i>
-            </button>
-            <button class="format-btn" title="Alinhar à Esquerda" onclick="applyFormat('justifyLeft')">
-                <i class="fas fa-align-left"></i>
-            </button>
-            <button class="format-btn" title="Imprimir" onclick="window.print()">
-                <i class="fas fa-print"></i>
-            </button>
+        <!-- Botões de formatação compactos -->
+        <div class="format-tools">
+            <button class="format-btn" title="Negrito" onclick="formatText('bold')"><i class="fas fa-bold"></i></button>
+            <button class="format-btn" title="Itálico" onclick="formatText('italic')"><i class="fas fa-italic"></i></button>
+            <button class="format-btn" title="Sublinhado" onclick="formatText('underline')"><i class="fas fa-underline"></i></button>
+            <button class="format-btn" title="Imprimir" onclick="window.print()"><i class="fas fa-print"></i></button>
         </div>
 
-        <!-- Área de texto -->
-        <div class="text-container">
-            <input type="text" class="title-field" placeholder="Digite o título aqui...">
-            <div class="content-field" contenteditable="true" placeholder="Escreva seu texto aqui..."></div>
+        <!-- Área de texto ampliada -->
+        <div class="text-area">
+            <input type="text" class="title" placeholder="Título da Nota">
+            <div class="content" contenteditable="true" placeholder="Escreva seu texto aqui - espaço amplo para facilitar a digitação..."></div>
         </div>
     </div>
 
     <script>
-        // Upload e pré-visualização de arquivos
+        // Upload de mídia
         const mediaInput = document.getElementById('media-input');
-        const imgPreview = document.getElementById('media-preview');
+        const imgPreview = document.getElementById('img-preview');
         const pdfPreview = document.getElementById('pdf-preview');
 
         mediaInput.addEventListener('change', (e) => {
             const file = e.target.files[0];
             if (!file) return;
 
-            const fileURL = URL.createObjectURL(file);
-            
+            const url = URL.createObjectURL(file);
             if (file.type.startsWith('image/')) {
-                imgPreview.src = fileURL;
+                imgPreview.src = url;
                 imgPreview.style.display = 'block';
                 pdfPreview.style.display = 'none';
             } else if (file.type === 'application/pdf') {
-                pdfPreview.src = fileURL;
+                pdfPreview.src = url;
                 pdfPreview.style.display = 'block';
                 imgPreview.style.display = 'none';
             }
         });
 
-        // Função de formatação de texto
-        function applyFormat(command) {
-            const contentField = document.querySelector('.content-field');
-            contentField.focus();
+        // Formatação de texto
+        function formatText(command) {
+            const content = document.querySelector('.content');
+            content.focus();
             document.execCommand(command, false, null);
         }
-
-        // Ajuste do placeholder da área de conteúdo
-        const contentField = document.querySelector('.content-field');
-        contentField.addEventListener('input', () => {
-            contentField.classList.toggle('has-content', contentField.textContent.trim() !== '');
-        });
     </script>
 </body>
 </html>
